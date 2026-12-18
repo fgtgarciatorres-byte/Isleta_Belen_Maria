@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const M=window.CityModel,$=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('es-ES'),pct=n=>fmt(n)+' %',eur=n=>fmt(n)+' €',money=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' M€',key='belen-maria-v3';
+const M=window.CityModel,$=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}),pct=n=>fmt(n)+' %',eur=n=>fmt(n)+' €',money=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' M€',key='belen-maria-v3';
 let state=M.start(),mode=null,selected=null,real=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,toastTimer;
 try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.version===3&&saved.ages?.length===101&&saved.params&&saved.history&&Number.isFinite(saved.cash)&&saved.projects&&saved.sites)state=saved}catch(e){}
 const map=CityMap.create($('city'),$('mini'),()=>state,pick),construction=ConstructionMap.create($('realmap'),()=>state,pick,$('inspection'),()=>Number($('height').value));
