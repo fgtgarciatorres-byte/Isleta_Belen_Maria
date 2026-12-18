@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+require('./game/model.js');const M=global.CityModel;
+const s=M.start();assert.equal(M.metrics(s).flow,65554);assert.equal(M.lots.length,76);
+const pub=M.eligibleLocations(s,'public')[0];assert(M.build(s,'public',pub.id).ok);assert(Math.abs(M.committedTotal(s)-3.6)<1e-8);assert.equal(s.housing,3650);assert(!M.build(s,'public',M.eligibleLocations(s,'public')[0].id).ok);for(let i=0;i<2;i++)assert(M.advance(s).ok);assert.equal(s.housing,3650);assert(M.advance(s).ok);assert.equal(s.housing,3674);assert.equal(M.committedTotal(s),0);
+const before=M.metrics(s);const stop=M.eligibleLocations(s,'stop').find(r=>M.metrics({...s,stops:[...s.stops,r.id]}).pt>before.pt);assert(M.build(s,'stop',stop.id).ok);assert(M.metrics(s).pt>before.pt);assert(!M.build(s,'stop',stop.id).ok);assert(M.metrics(s).local<before.local);
+assert(M.build(s,'lane','R1').ok);assert.equal(s.lanes.length,1);assert(!M.build(s,'lane','R1').ok);
+const lot=M.eligibleLocations(s,'private')[0];assert(M.build(s,'private',lot.id,lot.current+1).ok);let previous=s.housing;assert(M.advance(s).ok);assert.equal(s.housing,previous);assert(M.advance(s).ok);assert.equal(s.housing,previous+12);
+const park=M.eligibleLocations(s,'park').find(l=>l.open);let ga=M.metrics(s).greenArea;assert(M.build(s,'park',park.id).ok);assert.equal(M.metrics(s).greenArea,ga);assert(M.advance(s).ok);assert.equal(M.metrics(s).greenArea,ga+1200);assert.equal(s.turn,6);
+assert(M.build(s,'underpass','global').ok);assert(M.metrics(s).diverted>0);assert(!M.build(s,'underpass','global').ok);
+let old=M.metrics(s);assert(M.build(s,'port','global').ok);assert(M.metrics(s).jobs>old.jobs&&M.metrics(s).revenue>old.revenue&&M.metrics(s).south>old.south);
+let m=M.start();assert(!M.activatePolicy(m,'regulated'));for(let i=0;i<8;i++)M.advance(m);assert(M.metrics(m).burden>=60);assert(M.activatePolicy(m,'regulated'));let rent=m.rent;M.advance(m);assert(m.rent<=rent*1.018+1);assert(Number.isFinite(m.pop)&&m.pop>0);assert(Math.abs(m.ages.reduce((a,b)=>a+b,0)-m.pop)<1e-6);
+console.log('PASS: traffic baseline, 76 units, public commitment, distinct stops, private height, park delivery, lane, underpass, port, policy threshold, cohort balance');
