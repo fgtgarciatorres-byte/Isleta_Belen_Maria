@@ -20,3 +20,9 @@ Versión inicial jugable. Turnos anuales desde 2026. La visualización 3D es con
 
 ## Datos pendientes para calibración
 Catastro y normativa PGO por parcela; alturas existentes medidas y edificabilidad residual; padrón y hogares; alquiler e ingresos; origen-destino y red de aceras; costes de inversión y explotación; presupuesto municipal y mecanismos de financiación; elasticidades de oferta, demanda, movilidad y demografía. Manzanas, posiciones, costes menores, indicadores y metas son ilustrativos.
+
+## Uso en móvil
+- Gira el móvil a horizontal para disponer de más superficie de mapa. La interfaz se adapta sin reiniciar la partida.
+- Usa un dedo para desplazar el mapa, dos para acercar o alejar y un toque para seleccionar parcela o consultar una obra. En construcción, selecciona la actuación, toca una unidad y confirma en el panel; navegar por el mapa no ejecuta obras.
+- La barra inferior abre Objetivos, Construir, Gestión y Cámara. El botón central alterna el mapa real y la ciudad 3D. La pantalla completa depende del navegador.
+- La partida se guarda localmente como en escritorio; no se modifican los parámetros de simulación al cambiar de dispositivo u orientación. La partida no se sincroniza entre dispositivos.
