@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10263a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Belén María · Gestión del barrio</title><link rel="stylesheet" href="game/game.css?v=4"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#10263a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Belén María · Gestión del barrio</title><link rel="stylesheet" href="game/game.css?v=5"></head>
 <body>
 <header class="hud">
  <div class="brand"><span class="brand-icon" aria-hidden="true">🌴</span><div><h1>Belén María</h1><span>Gestión del barrio</span></div></div>
@@ -26,7 +26,7 @@
   </aside>
   <div id="mobilePlacement" class="mobile-placement-slot"></div>
   <div class="map-bottom" id="toolsPanel" aria-label="Controles del mapa"><div class="mobile-tools-heading"><h2>Mapa y cámara</h2><button class="mobile-close" data-close-drawer type="button" aria-label="Cerrar controles">×</button></div>
-   <div class="map-navigation"><div class="glass minimap"><canvas id="mini" width="220" height="140" aria-label="Minimapa del ámbito"></canvas><span>N ↑</span></div><div class="map-buttons"><button id="mobilePause" type="button">Ⅱ Pausar animaciones</button><button id="realView">▧ Mapa real</button><button id="view">◈ Vista cenital</button><button id="follow">▰ Seguir vehículo</button><button id="layerTraffic">▥ Tráfico</button><button id="layerCoverage">◎ Cobertura</button><div class="zoom-row"><button id="zoomOut" aria-label="Alejar">−</button><button id="rotate" aria-label="Girar cámara">↻</button><button id="zoomIn" aria-label="Acercar">+</button><button id="recenter" aria-label="Centrar mapa">⤢</button></div></div></div>
+   <div class="map-navigation"><div class="glass minimap"><canvas id="mini" width="220" height="140" aria-label="Minimapa del ámbito"></canvas><span>N ↑</span></div><div class="map-buttons"><button id="mobilePause" type="button">Ⅱ Pausar animaciones</button><a class="lab-link" href="lab/">☀ Maqueta 3D experimental</a><button id="realView">▧ Mapa real</button><button id="view">◈ Vista cenital</button><button id="follow">▰ Seguir vehículo</button><button id="layerTraffic">▥ Tráfico</button><button id="layerCoverage">◎ Cobertura</button><div class="zoom-row"><button id="zoomOut" aria-label="Alejar">−</button><button id="rotate" aria-label="Girar cámara">↻</button><button id="zoomIn" aria-label="Acercar">+</button><button id="recenter" aria-label="Centrar mapa">⤢</button></div></div></div>
    <div class="glass traffic-legend"><h3>Estado del tráfico</h3><div><i class="swatch smooth"></i> Fluido</div><div><i class="swatch medium"></i> Moderado</div><div><i class="swatch heavy"></i> Alto</div><small>Color según demanda/capacidad</small></div>
   </div>
   <div class="mobile-hint" id="mobileHint" aria-hidden="true">Arrastra para explorar · pellizca para acercar</div>
@@ -40,7 +40,7 @@
    <article class="card"><h3>Economía y demografía</h3><div class="data-grid"><div><small>Empleo local inducido</small><strong id="jobs"></strong></div><div><small>Ingreso municipal anual</small><strong id="revenue"></strong></div><div><small>Nacimientos / defunciones</small><strong id="births"></strong></div><div><small>Saldo migratorio</small><strong id="migration"></strong></div></div><div class="age-bar" id="ageBar"></div><p class="explain" id="ageText"></p><p class="explain" id="fiscal"></p></article>
    <article class="card history"><h3>Evolución de la partida</h3><canvas id="chart" width="520" height="200" aria-label="Gráfico de evolución de satisfacción, esfuerzo de alquiler y cobertura de guaguas"></canvas><div class="chart-key"><span>● Satisfacción</span><span>● Esfuerzo alquiler</span><span>● Cobertura</span></div><div id="log" class="log"></div></article>
   </div>
-  <footer><span>Prototipo educativo · Geometría esquemática y parámetros de juego por calibrar.</span><a href="Belen_Maria_Prototipo.html">Demo original de movilidad</a><a href="game/MODELO.md">Reglas y supuestos</a></footer>
+  <footer><span>Prototipo educativo · Geometría esquemática y parámetros de juego por calibrar.</span><a href="Belen_Maria_Prototipo.html">Demo original de movilidad</a><a href="game/MODELO.md">Reglas y supuestos</a><a href="lab/">Maqueta 3D experimental</a></footer>
  </section>
 </main>
 <nav class="mobile-nav" id="mobileNav" aria-label="Controles de juego">

@@ -136,3 +136,5 @@
  body.compact .map-inspection.touch-tip{touch-action:pan-y}
  body.compact .management-header .secondary{min-height:40px}
 }
+
+.lab-link{display:block;background:#e8c67b;color:#233c43;text-decoration:none;padding:8px 10px;border-radius:8px;font-size:11px;font-weight:750;text-align:center}.compact .lab-link{grid-column:span 2;display:grid;place-items:center;min-height:44px}
