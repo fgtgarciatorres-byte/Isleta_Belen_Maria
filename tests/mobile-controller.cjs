@@ -17,9 +17,9 @@ global.CityMap={create:stub};global.ConstructionMap={create:stub};require('../ga
 assert(document.body.classList.contains('compact'));assert.equal(dom.placement.parent,dom.mobilePlacement);assert.equal(dom.traffic.textContent,'65.554');
 dom.mobileObjectives.onclick();assert.equal(document.body.dataset.drawer,'objectives');dom.mobileObjectives.onclick();assert.equal(document.body.dataset.drawer,'');
 dom.mobileBuild.onclick();assert.equal(document.body.dataset.drawer,'build');dom.buildList.children.find(el=>el.dataset.action==='public').events.click();
-assert.equal(dom.realmap.hidden,false);assert.equal(document.body.dataset.drawer,'');assert.equal(dom.placement.hidden,false);assert.equal(dom.confirm.disabled,false);
+assert.equal(dom.realmap.hidden,true);assert.equal(dom.city.hidden,false);assert.equal(document.body.dataset.drawer,'');assert.equal(dom.placement.hidden,false);assert.equal(dom.confirm.disabled,false);
 const selection=dom.locations.value;
-dom.mobileManagement.onclick();assert.equal(document.body.dataset.drawer,'management');dom.mobileMap.onclick();assert.equal(dom.city.hidden,false);assert.equal(document.body.dataset.drawer,'');assert.equal(dom.locations.value,selection);
+dom.mobileManagement.onclick();assert.equal(document.body.dataset.drawer,'management');dom.mobileMap.onclick();assert.equal(dom.realmap.hidden,false);assert.equal(dom.city.hidden,true);dom.mobileMap.onclick();assert.equal(dom.city.hidden,false);assert.equal(document.body.dataset.drawer,'');assert.equal(dom.locations.value,selection);
 media.matches=false;media.change();assert(!document.body.classList.contains('compact'));assert.equal(dom.placement.parent,dom.buildPanel);assert.equal(dom.locations.value,selection);
 media.matches=true;media.change();assert.equal(dom.placement.parent,dom.mobilePlacement);assert.equal(dom.locations.value,selection);
 dom.confirm.onclick();assert.equal(global.localStorage.data.projects[0].homes,24);assert.equal(dom.placement.hidden,true);dom.next.onclick();dom.next.onclick();dom.next.onclick();assert.equal(global.localStorage.data.housing,3674);

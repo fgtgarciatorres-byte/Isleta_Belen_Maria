@@ -1,5 +1,5 @@
 # La Isleta · laboratorio gráfico
-Rama funcional separada del juego publicado. El laboratorio guarda sus propias partidas (clave `belen-maria-lab-v1`); el simulador original mantiene sus datos y reglas.
+El motor gráfico de esta maqueta, aprobado el 19/12/2026, es compartido con la vista principal del simulador. El laboratorio conserva sus propias partidas (clave `belen-maria-lab-v1`); el juego principal mantiene sus datos y reglas (clave `belen-maria-v3`).
 
 ## Geometría y fuentes
 - Vista inicial: 56 ejes viarios digitalizados manualmente a partir de la ortofoto GRAFCAN 2023 de la figura 1 de la memoria Rev02 (recorte ya distribuido en el repositorio). Coordenadas en píxeles, sin georreferenciación. La ortofoto tiene rótulos y recuadros que ocultan partes del trazado: esos tramos y las anchuras son aproximados.
