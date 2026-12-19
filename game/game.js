@@ -21,7 +21,7 @@ function navState(){
 function showDrawer(name){drawer=compact?name:'';document.body.dataset.drawer=drawer;if(drawer)MapGestures.hideTip($('inspection'));navState()}
 function layout(){
  const next=compactQuery.matches,changed=compact!==next;compact=next;document.body.classList.toggle('compact',compact);
- if(compact){$('mobilePlacement').append($('placement'))}else{$('buildPanel').insertBefore($('placement'),$('buildPanel').querySelector('.build-note'))}
+ if(compact){$('mobilePlacement').append($('placement'))}else{$('buildPanel').insertBefore($('placement'),$('buildList'))}
  if(changed||!compact)showDrawer('');else navState();
  if(real)construction.resize();else map.resize();
 }

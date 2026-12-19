@@ -71,7 +71,7 @@ function create(cv,getState,onPick,options={}){
    for(let f of b.buildings){let h=(l?l.current:f.floors||2)*3,fp=f.poly,col=palette[(seed++)%palette.length],key=seed;if(site?.type==='park'||site?.type==='facility'){if(site.status==='complete'){if(site.type==='park'){surface(bc,fp,'#83b365','#e0e9b9');items.push({type:'tree',x:f.x,y:f.y,seed:key,palm:key%3===0})}else{items.push({type:'box',x:f.x,y:f.y,fp,h:6,col:'#e7d9bd',seed:key})}continue}else{h=.8;col='#b4a07d'}}
     else if(site){h=(site.target||l.current)*3;if(project)h=(l.current+(site.target-l.current)*(1-project.remaining/project.total))*3;col=site.type==='public'?'#d9e7da':'#f4d0a6'}
     blockH=Math.max(blockH,h);shadow(bc,fp,h);items.push({type:'box',x:f.x,y:f.y,fp,h,col,seed:key,industrial:f.industrial});
-    if(eligible&&(mode==='private'||mode==='public')){let target=(mode==='private'&&selected===id?(heights||l.height):mode==='public'?Math.min(l.height,l.current+2):l.height)*3;if(target>h)items.push({type:'ghost',x:f.x,y:f.y,fp,h:target,from:h})}
+    if(eligible&&(mode==='private'||mode==='public')){let target=(mode==='private'&&selected===id?(heights||l.height):mode==='public'?Math.min(l.height,l.current+2):l.height)*3;if(target>h){items.push({type:'ghost',x:f.x,y:f.y,fp,h:target,from:h});let q=p(f.x,f.y,target);hit.push({id,b,x:q[0],y:q[1],r:Math.max(7,4.5*s),marker:false,polygon:coords(fp,target)})}}
     if(id){let q=p(f.x,f.y,h);hit.push({id,b,x:q[0],y:q[1],r:Math.max(7,4.5*s),marker:false,polygon:coords(fp,h)});if(mode&&[selected,hover].includes(id)||eligible)outlines.push({fp,h,id,eligible})}
    }
    if(id||data.osm){let q=p(b.x,b.y,blockH+1);hit.push({id:id||'osm-'+b.osmId,b,x:q[0],y:q[1],r:Math.max(9,8*s)})}
